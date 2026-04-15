@@ -1,0 +1,98 @@
+[
+  {
+    "id": "prod_001",
+    "emoji": "📱",
+    "title": "Accesorios para celular",
+    "type": "producto",
+    "investment_level": "baja",
+    "difficulty": "fácil",
+    "margin": "media",
+    "speed": "rápida",
+    "description": "Fundas, cargadores, auriculares. Alta rotación, fácil de conseguir.",
+    "recommended_for": ["principiante_total", "sin_stock", "productos"]
+  },
+  {
+    "id": "prod_002",
+    "emoji": "💄",
+    "title": "Productos de belleza",
+    "type": "producto",
+    "investment_level": "baja",
+    "difficulty": "fácil",
+    "margin": "alta",
+    "speed": "rápida",
+    "description": "Maquillaje, cremas, cuidado personal. Demanda constante.",
+    "recommended_for": ["principiante_total", "productos"]
+  },
+  {
+    "id": "prod_003",
+    "emoji": "👕",
+    "title": "Ropa por catálogo",
+    "type": "reventa",
+    "investment_level": "muy_baja",
+    "difficulty": "fácil",
+    "margin": "media",
+    "speed": "inmediata",
+    "description": "Reventa de ropa sin stock propio. Trabajás con fotos y catálogos.",
+    "recommended_for": ["sin_stock", "principiante_total"]
+  },
+  {
+    "id": "prod_004",
+    "emoji": "🍱",
+    "title": "Comida casera o saludable",
+    "type": "servicio",
+    "investment_level": "baja",
+    "difficulty": "fácil",
+    "margin": "alta",
+    "speed": "rápida",
+    "description": "Viandas, postres, comida por encargo. Poca inversión inicial.",
+    "recommended_for": ["servicios", "principiante_total"]
+  },
+  {
+    "id": "prod_005",
+    "emoji": "📦",
+    "title": "Dropshipping local",
+    "type": "sin_stock",
+    "investment_level": "muy_baja",
+    "difficulty": "medio",
+    "margin": "media",
+    "speed": "rápida",
+    "description": "Vendés sin tener stock. El proveedor despacha por vos.",
+    "recommended_for": ["sin_stock"]
+  },
+  {
+    "id": "prod_006",
+    "emoji": "🎨",
+    "title": "Servicio de diseño simple",
+    "type": "servicio",
+    "investment_level": "nula",
+    "difficulty": "medio",
+    "margin": "muy_alta",
+    "speed": "inmediata",
+    "description": "Logos, flyers, banners. Solo necesitás Canva o habilidades básicas.",
+    "recommended_for": ["servicios"]
+  },
+  {
+    "id": "prod_007",
+    "emoji": "🧴",
+    "title": "Productos de limpieza",
+    "type": "producto",
+    "investment_level": "baja",
+    "difficulty": "fácil",
+    "margin": "media",
+    "speed": "rápida",
+    "description": "Detergentes, desinfectantes, artículos del hogar. Mercado masivo.",
+    "recommended_for": ["principiante_total", "productos"]
+  },
+  {
+    "id": "prod_008",
+    "emoji": "📚",
+    "title": "Clases o tutorías online",
+    "type": "servicio",
+    "investment_level": "nula",
+    "difficulty": "fácil",
+    "margin": "muy_alta",
+    "speed": "inmediata",
+    "description": "Enseñá lo que ya sabés. Inglés, matemáticas, computación, cocina.",
+    "recommended_for": ["servicios"]
+  }
+]

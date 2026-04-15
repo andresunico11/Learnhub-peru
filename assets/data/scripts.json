@@ -1,0 +1,32 @@
+{
+  "greeting": [
+    "Hola, gracias por escribirnos 😊 ¿En qué te puedo ayudar?",
+    "¡Hola! Gracias por tu mensaje. Te comento rápido cómo funciona.",
+    "Hola 👋 ¡Qué bueno que escribiste! Te atiendo enseguida."
+  ],
+  "price_response": [
+    "Sí, el precio es S/ ___ e incluye ___. ¿Te lo reservo?",
+    "Hoy está en promoción por S/ ___. Solo por esta semana 😊",
+    "El precio es S/ ___, con envío incluido a tu zona."
+  ],
+  "objection_thinking": [
+    "¡Entiendo! Si tenés alguna duda puntual te la resuelvo ahora mismo.",
+    "¿Qué información te falta para decidirte? Te ayudo con gusto.",
+    "Claro, tomá tu tiempo. Si querés te mando más fotos o detalles."
+  ],
+  "objection_shipping": [
+    "Sí, hacemos envíos a todo Lima. El costo es S/ ___ y llega en 24-48hs.",
+    "¡Sí! Enviamos por ___. Te coordino la entrega cuando confirmés.",
+    "Hacemos envíos. ¿Me compartís tu distrito para darte el costo exacto?"
+  ],
+  "objection_discount": [
+    "En este momento no tenemos descuento, pero sí incluye ___.",
+    "Si llevás más de una unidad, te hago un precio especial.",
+    "Por ahora el precio está fijo, pero sí te puedo incluir ___ sin costo."
+  ],
+  "closing": [
+    "Si querés, te lo reservo ahora mismo. ¿A nombre de quién?",
+    "Puedo dejarte todo listo hoy. ¿Lo coordinamos?",
+    "¿Confirmamos? Te mando los datos de pago al instante."
+  ]
+}

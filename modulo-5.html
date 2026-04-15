@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 5: Cerrar ventas – Learnhub</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/modules.css" />
+</head>
+<body data-module="modulo-5">
+
+<div class="page-wrapper">
+
+  <header class="app-header">
+    <a href="modulo-4.html" class="btn btn-ghost btn-sm" style="padding:6px 10px">←</a>
+    <div class="app-logo">Learn<span>hub</span></div>
+    <span class="module-badge">Módulo 5</span>
+  </header>
+
+  <div class="progress-bar-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <div class="step-indicator mt-4" id="step-dots"></div>
+
+  <div class="page-content" style="padding-top:0">
+
+    <!-- ====== STEP 0: INTRO ====== -->
+    <div class="step-screen" id="step-0">
+      <div class="module-hero animate-in">
+        <p class="module-hero-eyebrow">Módulo 5</p>
+        <h2 class="module-hero-title">Responder y cerrar ventas</h2>
+        <p class="module-hero-desc">
+          Conseguiste que el cliente te escriba. Ahora tenés que convertir esa conversación en venta.
+          Vamos a entrenar con situaciones reales.
+        </p>
+        <div class="module-hero-stats">
+          <div><div class="module-hero-stat-num">4</div><div class="module-hero-stat-label">pasos</div></div>
+          <div><div class="module-hero-stat-num">4</div><div class="module-hero-stat-label">escenarios</div></div>
+          <div><div class="module-hero-stat-num">score</div><div class="module-hero-stat-label">final</div></div>
+        </div>
+      </div>
+
+      <div class="info-box mb-5 animate-in delay-1">
+        <span class="info-icon">💬</span>
+        <span class="info-text">
+          El 80% de las ventas se pierden porque no se responde bien. Con los scripts correctos, vas a cerrar más.
+        </span>
+      </div>
+
+      <button class="btn btn-primary btn-lg w-full animate-in delay-2" onclick="goToStep(1)">
+        Ver los principios →
+      </button>
+    </div>
+
+    <!-- ====== STEP 1: PRINCIPIOS DE CIERRE ====== -->
+    <div class="step-screen hidden" id="step-1">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 1</p>
+        <h2 class="section-title">Los 4 principios del cierre</h2>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px" class="animate-in delay-1">
+        <div class="card">
+          <p style="font-weight:800;margin-bottom:6px">1. Respondé rápido</p>
+          <p class="text-sm">El 78% de los clientes compra al primero que responde. Menos de 5 minutos es ideal.</p>
+        </div>
+        <div class="card">
+          <p style="font-weight:800;margin-bottom:6px">2. Hacé preguntas</p>
+          <p class="text-sm">Antes de defender el precio, entendé qué necesita el cliente. Preguntá primero.</p>
+        </div>
+        <div class="card">
+          <p style="font-weight:800;margin-bottom:6px">3. Manejá las objeciones</p>
+          <p class="text-sm">"Está caro", "lo voy a pensar", "¿hacen descuento?" tienen respuestas que funcionan.</p>
+        </div>
+        <div class="card">
+          <p style="font-weight:800;margin-bottom:6px">4. Pedí el cierre</p>
+          <p class="text-sm">Muchos vendedores no cierran porque no piden la venta. Siempre terminá con un CTA claro.</p>
+        </div>
+      </div>
+
+      <button class="btn btn-primary w-full" onclick="goToStep(2)">
+        Ir al simulador →
+      </button>
+    </div>
+
+    <!-- ====== STEP 2: SIMULADOR ====== -->
+    <div class="step-screen hidden" id="step-2">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 2</p>
+        <h2 class="section-title">Simulador de conversación</h2>
+        <p class="section-desc">Elegí la mejor respuesta para cada situación.</p>
+      </div>
+
+      <div id="simulator-container" class="animate-in delay-1"></div>
+
+      <div id="sim-next-step" class="hidden mt-4">
+        <button class="btn btn-primary w-full" onclick="goToStep(3)">
+          Ver biblioteca de scripts →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 3: BIBLIOTECA DE SCRIPTS ====== -->
+    <div class="step-screen hidden" id="step-3">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 3</p>
+        <h2 class="section-title">Biblioteca de scripts</h2>
+        <p class="section-desc">Guardá estos textos en respuestas rápidas de WhatsApp Business.</p>
+      </div>
+
+      <div class="animate-in delay-1">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showScriptTab('greeting', this)">Saludo</button>
+          <button class="tab-btn" onclick="showScriptTab('price', this)">Precio</button>
+          <button class="tab-btn" onclick="showScriptTab('objection', this)">Objeciones</button>
+          <button class="tab-btn" onclick="showScriptTab('closing', this)">Cierre</button>
+        </div>
+
+        <div id="scripts-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
+          <!-- Rendered by JS -->
+        </div>
+
+        <button class="btn btn-primary w-full" onclick="goToStep(4)">
+          Mini reto final →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 4: MINI RETO FINAL ====== -->
+    <div class="step-screen hidden" id="step-4">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 4 – Reto final</p>
+        <h2 class="section-title">¿Cómo lo cerrarías?</h2>
+        <p class="section-desc">Una última situación real. Demostrá lo que aprendiste.</p>
+      </div>
+
+      <div class="animate-in delay-1">
+        <div class="card mb-4" style="background:var(--warning-light);border-color:var(--warning)">
+          <p class="section-eyebrow mb-2" style="color:var(--warning)">Situación</p>
+          <p style="font-size:.9375rem;font-weight:500;line-height:1.6">
+            Un cliente te escribe: <em>"Hola, vi tu producto. ¿Cuánto sale y hacen envíos a Miraflores?"</em>
+          </p>
+        </div>
+
+        <p style="font-weight:700;margin-bottom:12px;font-size:.9375rem">¿Qué respondés?</p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px" id="reto-options">
+          <button class="quiz-option" onclick="checkReto(this, 0)">
+            "Sí, el precio es S/ 35. Los envíos dependen de la zona."
+          </button>
+          <button class="quiz-option" onclick="checkReto(this, 1)">
+            "¡Hola! El precio es S/ 35 con envío incluido a Miraflores 🚀 ¿Te lo reservo ahora?"
+          </button>
+          <button class="quiz-option" onclick="checkReto(this, 2)">
+            "Hola, te mando los precios por aquí."
+          </button>
+        </div>
+
+        <div class="quiz-feedback" id="reto-feedback"></div>
+
+        <div id="reto-complete" class="hidden mt-6">
+          <button class="btn btn-success btn-lg w-full" onclick="completeModule()">
+            ¡Completar el curso! →
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /page-wrapper -->
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/simulator.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  let currentStep = 0;
+  const TOTAL_STEPS = 5;
+  let scripts = {};
+
+  function goToStep(n) {
+    currentStep = n;
+    UI.showStep(`step-${n}`);
+    UI.updateDots(n, TOTAL_STEPS - 1);
+    if (n === 2) initSimulator();
+    if (n === 3) loadAndShowScripts('greeting');
+  }
+
+  // — Simulator scenarios —
+  const SCENARIOS = [
+    {
+      tag: '💬 "¿Precio?"',
+      clientMessage: '¿Cuánto sale?',
+      options: [
+        { text: '"Depende del modelo que quieras"', response: 'Depende del modelo, ¿cuál te interesa?' },
+        { text: '"El precio es S/ ___ e incluye ___. ¿Lo querés?"', response: '¡El precio es S/ 35 con envío incluido! ¿Te lo reservo ahora?' },
+        { text: '"Te mando la lista de precios"', response: 'Acá va la lista de precios...' },
+      ],
+      correctIndex: 1,
+      feedbackCorrect: '✅ Correcto. Dar el precio con el beneficio incluido y cerrar con una pregunta es la fórmula ganadora.',
+      feedbackWrong: '❌ Siempre dar el precio con el beneficio incluido y terminar con una llamada a la acción.',
+    },
+    {
+      tag: '🤔 "Lo voy a pensar"',
+      clientMessage: 'Lo voy a pensar y te aviso.',
+      options: [
+        { text: '"Bueno, cuando quieras me avisás"', response: 'Perfecto, cuando quieras.' },
+        { text: '"Claro, tomá tu tiempo. ¿Hay algo que no te quedó claro que te pueda explicar?"', response: '¿Hay algo puntual que te generó dudas? Con gusto te lo aclaro 😊' },
+        { text: '"Este precio solo lo tengo hasta hoy"', response: 'Es solo por hoy, te recomiendo decidirte ahora.' },
+      ],
+      correctIndex: 1,
+      feedbackCorrect: '✅ Perfecto. Preguntar qué le falta para decidir abre la puerta sin presionar.',
+      feedbackWrong: '❌ Dejar ir sin preguntar nada es perder la venta. Siempre investigá la objeción real.',
+    },
+    {
+      tag: '🚚 "¿Hacen envío?"',
+      clientMessage: '¿Hacen envíos a San Juan de Lurigancho?',
+      options: [
+        { text: '"Sí pero depende del día"', response: 'Dependiendo del día podría ser posible...' },
+        { text: '"Sí, enviamos a toda Lima. El costo es S/ ___ y llega en 24hs. ¿Lo confirmamos?"', response: '¡Sí! Enviamos a SJL. El envío es S/ 8 y llega mañana. ¿Lo coordinamos?' },
+        { text: '"No hacemos envíos a esa zona"', response: 'Lo siento, no llegamos ahí.' },
+      ],
+      correctIndex: 1,
+      feedbackCorrect: '✅ Exacto. Responder con los detalles completos y cerrar con una pregunta es la clave.',
+      feedbackWrong: '❌ Hay que dar la información completa (costo + tiempo) y aprovechar para cerrar.',
+    },
+    {
+      tag: '💰 "¿Hacés descuento?"',
+      clientMessage: '¿Me hacés un descuento?',
+      options: [
+        { text: '"Sí, te doy 30% de descuento"', response: '¡Claro! Te hago el 30% de descuento.' },
+        { text: '"Por ahora el precio es fijo, pero incluye ___. ¿Te lo reservo?"', response: 'El precio está fijo, pero el envío va incluido. ¿Lo coordinamos?' },
+        { text: '"No, el precio es ese"', response: 'No, el precio no tiene descuento.' },
+      ],
+      correctIndex: 1,
+      feedbackCorrect: '✅ Correcto. Reforzar el valor incluido en lugar de bajar el precio protege tu margen.',
+      feedbackWrong: '❌ Bajar el precio de inmediato destruye tu margen. Primero reforzá el valor de la oferta.',
+    },
+  ];
+
+  function initSimulator() {
+    Simulator.init('simulator-container', SCENARIOS, (score) => {
+      setTimeout(() => {
+        document.getElementById('sim-next-step').classList.remove('hidden');
+      }, 1000);
+    });
+  }
+
+  // — Scripts —
+  async function loadScripts() {
+    try {
+      const res = await fetch('assets/data/scripts.json');
+      scripts = await res.json();
+    } catch {
+      scripts = {};
+    }
+  }
+
+  function loadAndShowScripts(tab) {
+    if (Object.keys(scripts).length === 0) {
+      loadScripts().then(() => showScriptTab(tab, document.querySelector('.tab-btn')));
+    } else {
+      showScriptTab(tab, document.querySelector('.tab-btn'));
+    }
+  }
+
+  const SCRIPT_GROUPS = {
+    greeting:  { key: 'greeting',            label: 'Saludo inicial' },
+    price:     { key: 'price_response',       label: 'Respuesta de precio' },
+    objection: { key: 'objection_thinking',   label: 'Objeción: "lo voy a pensar"' },
+    closing:   { key: 'closing',              label: 'Cierre de venta' },
+  };
+
+  function showScriptTab(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const group = SCRIPT_GROUPS[tab];
+    const list  = scripts[group?.key] || [];
+    const container = document.getElementById('scripts-list');
+
+    if (!list.length) {
+      container.innerHTML = '<p class="text-muted text-center">Cargando scripts...</p>';
+      loadScripts().then(() => showScriptTab(tab, btn));
+      return;
+    }
+
+    container.innerHTML = list.map((script, i) => `
+      <div class="script-card">
+        <span class="script-text">${script}</span>
+        <button class="script-copy-btn" onclick="UI.copyText('${script.replace(/'/g, "\\'")}', '¡Script copiado!')">
+          Copiar
+        </button>
+      </div>
+    `).join('');
+  }
+
+  // — Final challenge —
+  const RETO_CORRECT = 1;
+  function checkReto(btn, idx) {
+    const options = document.querySelectorAll('#reto-options .quiz-option');
+    const fb = document.getElementById('reto-feedback');
+    options.forEach(o => o.disabled = true);
+    const isOk = idx === RETO_CORRECT;
+    options[RETO_CORRECT].classList.add('correct');
+    if (!isOk) btn.classList.add('wrong');
+    fb.textContent = isOk
+      ? '✅ ¡Perfecto! Diste precio, beneficio y cerraste con una pregunta directa. Así se vende.'
+      : '❌ La respuesta ideal da el precio, el beneficio incluido y cierra con una acción concreta.';
+    fb.className = `quiz-feedback show ${isOk ? 'correct' : 'wrong'}`;
+    setTimeout(() => {
+      document.getElementById('reto-complete').classList.remove('hidden');
+    }, 800);
+
+    const score = isOk ? 100 : 60;
+    Storage.setScore('reto-final', score);
+  }
+
+  function completeModule() {
+    Storage.markComplete('modulo-5');
+    window.location.href = 'cierre.html';
+  }
+
+  // — Init —
+  document.addEventListener('DOMContentLoaded', () => {
+    loadScripts();
+    UI.showStep('step-0');
+    UI.updateDots(0, TOTAL_STEPS - 1);
+  });
+</script>
+</body>
+</html>

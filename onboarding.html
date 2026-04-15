@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico – Learnhub</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/modules.css" />
+</head>
+<body data-module="onboarding">
+
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <header class="app-header">
+    <a href="index.html" class="btn-ghost btn-sm btn" style="padding:6px 10px">← Inicio</a>
+    <div class="app-logo">Learn<span>hub</span></div>
+    <span class="module-badge">Diagnóstico</span>
+  </header>
+
+  <!-- Progress bar -->
+  <div class="progress-bar-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <!-- Step dots -->
+  <div class="step-indicator mt-4" id="step-dots"></div>
+
+  <div class="page-content" style="padding-top:0">
+
+    <!-- ====== STEP 0: WELCOME ====== -->
+    <div class="step-screen" id="step-0">
+      <div class="onboarding-welcome animate-in">
+        <span class="welcome-icon">👋</span>
+        <h1 style="margin-bottom:12px">¡Hola! Bienvenido/a</h1>
+        <p style="font-size:1rem;margin-bottom:24px">
+          Antes de empezar, hacemos 3 preguntas rápidas para personalizar tu experiencia.
+          <br><br>
+          No hay respuestas incorrectas. Solo queremos entender tu situación.
+        </p>
+        <div class="info-box mb-6">
+          <span class="info-icon">⚡</span>
+          <span class="info-text">Son 3 preguntas. Menos de 1 minuto.</span>
+        </div>
+        <button class="btn btn-primary btn-lg w-full" onclick="nextStep()">
+          Empezar diagnóstico →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 1: ¿Qué querés vender? ====== -->
+    <div class="step-screen hidden" id="step-1">
+      <div class="question-screen animate-in">
+        <p class="question-eyebrow">Pregunta 1 de 3</p>
+        <h2 class="question-text">¿Qué te interesa más?</h2>
+        <p class="question-hint">Elegí la opción que más se acerca a tu situación hoy.</p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
+          <button class="option-card" onclick="selectOption(this, 'q1', 'productos')">
+            <div class="option-check"></div>
+            <div class="option-card-content">
+              <div class="option-card-title">📦 Vender productos físicos</div>
+              <div class="option-card-desc">Accesorios, ropa, alimentos, cosméticos, etc.</div>
+            </div>
+          </button>
+          <button class="option-card" onclick="selectOption(this, 'q1', 'servicios')">
+            <div class="option-check"></div>
+            <div class="option-card-content">
+              <div class="option-card-title">🛠️ Ofrecer un servicio</div>
+              <div class="option-card-desc">Clases, diseño, reparaciones, cocina, limpieza, etc.</div>
+            </div>
+          </button>
+          <button class="option-card" onclick="selectOption(this, 'q1', 'sin_stock')">
+            <div class="option-check"></div>
+            <div class="option-card-content">
+              <div class="option-card-title">🚀 Vender sin tener stock</div>
+              <div class="option-card-desc">Reventa, catálogos o dropshipping. Sin inversión inicial.</div>
+            </div>
+          </button>
+        </div>
+
+        <button class="btn btn-primary w-full" id="btn-next-1" disabled onclick="nextStep()">
+          Siguiente →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 2: ¿Tenés algo para vender hoy? ====== -->
+    <div class="step-screen hidden" id="step-2">
+      <div class="question-screen animate-in">
+        <p class="question-eyebrow">Pregunta 2 de 3</p>
+        <h2 class="question-text">¿Ya tenés algo definido para vender?</h2>
+        <p class="question-hint">Sin juicio, solo para personalizar tu ruta.</p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
+          <button class="option-card" onclick="selectOption(this, 'q2', 'si_tengo')">
+            <div class="option-check"></div>
+            <div class="option-card-content">
+              <div class="option-card-title">✅ Sí, ya tengo algo</div>
+              <div class="option-card-desc">Tengo un producto o servicio en mente (o ya en stock).</div>
+            </div>
+          </button>
+          <button class="option-card" onclick="selectOption(this, 'q2', 'casi')">
+            <div class="option-check"></div>
+            <div class="option-card-content">
+              <div class="option-card-title">🤔 Más o menos</div>
+              <div class="option-card-desc">Tengo una idea pero no está definida del todo.</div>
+            </div>
+          </button>
+          <button class="option-card" onclick="selectOption(this, 'q2', 'no_tengo')">
+            <div class="option-check"></div>
+            <div class="option-card-content">
+              <div class="option-card-title">❌ Todavía no</div>
+              <div class="option-card-desc">Quiero empezar pero no sé qué vender.</div>
+            </div>
+          </button>
+        </div>
+
+        <button class="btn btn-primary w-full" id="btn-next-2" disabled onclick="nextStep()">
+          Siguiente →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 3: ¿Cuánto tiempo tenés? ====== -->
+    <div class="step-screen hidden" id="step-3">
+      <div class="question-screen animate-in">
+        <p class="question-eyebrow">Pregunta 3 de 3</p>
+        <h2 class="question-text">¿Cuánto tiempo por día podés dedicarle?</h2>
+        <p class="question-hint">Esto nos ayuda a recomendarte el camino más realista.</p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
+          <button class="option-card" onclick="selectOption(this, 'q3', 'poco')">
+            <div class="option-check"></div>
+            <div class="option-card-content">
+              <div class="option-card-title">⏱️ Menos de 1 hora</div>
+              <div class="option-card-desc">Solo tengo ratos libres, trabajo o estudio.</div>
+            </div>
+          </button>
+          <button class="option-card" onclick="selectOption(this, 'q3', 'medio')">
+            <div class="option-check"></div>
+            <div class="option-card-content">
+              <div class="option-card-title">🕐 Entre 1 y 3 horas</div>
+              <div class="option-card-desc">Tengo tiempo suficiente para arrancar bien.</div>
+            </div>
+          </button>
+          <button class="option-card" onclick="selectOption(this, 'q3', 'mucho')">
+            <div class="option-check"></div>
+            <div class="option-card-content">
+              <div class="option-card-title">🕐 Más de 3 horas</div>
+              <div class="option-card-desc">Estoy disponible casi full time para esto.</div>
+            </div>
+          </button>
+        </div>
+
+        <button class="btn btn-primary w-full" id="btn-next-3" disabled onclick="showResult()">
+          Ver mi resultado →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 4: RESULTADO ====== -->
+    <div class="step-screen hidden" id="step-4">
+      <div class="animate-in">
+        <div class="profile-result" id="profile-card">
+          <span class="profile-emoji" id="profile-emoji">🌱</span>
+          <span class="profile-name" id="profile-name">Principiante Total</span>
+          <h2 class="profile-title" id="profile-title">¡Tu perfil está listo!</h2>
+          <p class="profile-desc" id="profile-desc">Cargando tu descripción...</p>
+        </div>
+
+        <div class="card mb-4" id="profile-tip-card">
+          <p class="section-eyebrow mb-2">Tip para tu perfil</p>
+          <p class="text-sm" id="profile-tip">Cargando...</p>
+        </div>
+
+        <div class="card mb-6">
+          <p class="section-eyebrow mb-3">Tu ruta recomendada</p>
+          <div id="route-modules" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <button class="btn btn-success btn-lg w-full" onclick="startCourse()">
+          ¡Empezar el Módulo 1! →
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /page-wrapper -->
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  // — State —
+  const answers = { q1: null, q2: null, q3: null };
+  let currentStep = 0;
+  const TOTAL_STEPS = 5; // steps 0-4
+
+  // — Step navigation —
+  function nextStep() {
+    currentStep++;
+    UI.showStep(`step-${currentStep}`);
+    UI.updateDots(currentStep, TOTAL_STEPS - 1);
+  }
+
+  // — Option selection —
+  function selectOption(el, question, value) {
+    // Deselect siblings
+    el.closest('.step-screen').querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    answers[question] = value;
+
+    // Enable next button for this step
+    const stepNum = question.replace('q', '');
+    const btn = document.getElementById(`btn-next-${stepNum}`);
+    if (btn) btn.disabled = false;
+  }
+
+  // — Compute profile from answers —
+  function computeProfile() {
+    if (answers.q1 === 'sin_stock') return 'sin_stock';
+    if (answers.q1 === 'servicios') return 'servicios';
+    if (answers.q2 === 'no_tengo') return 'principiante_total';
+    if (answers.q1 === 'productos') return 'productos';
+    return 'principiante_total';
+  }
+
+  // — Show result —
+  async function showResult() {
+    const profileKey = computeProfile();
+    let routes = {};
+    try {
+      const res = await fetch('assets/data/routes.json');
+      routes = await res.json();
+    } catch { routes = {}; }
+
+    const route = routes[profileKey] || {
+      label: 'Emprendedor', emoji: '🚀',
+      desc: 'Vamos a construir tu sistema de ventas paso a paso.',
+      tip: 'La clave es empezar simple y escalar.',
+      recommendedModules: ['modulo-1','modulo-2','modulo-3','modulo-4','modulo-5']
+    };
+
+    // Save profile
+    Storage.setProfile({ profile: profileKey, answers, route });
+
+    // Render result
+    document.getElementById('profile-emoji').textContent = route.emoji;
+    document.getElementById('profile-name').textContent  = route.label;
+    document.getElementById('profile-title').textContent = '¡Tu perfil está listo!';
+    document.getElementById('profile-desc').textContent  = route.desc;
+    document.getElementById('profile-tip').textContent   = route.tip;
+
+    const moduleLabels = {
+      'modulo-1': '📦 Módulo 1: Elegir qué vender',
+      'modulo-2': '🛒 Módulo 2: Construir la oferta',
+      'modulo-3': '📲 Módulo 3: Configurar WhatsApp',
+      'modulo-4': '📣 Módulo 4: Conseguir clientes',
+      'modulo-5': '💬 Módulo 5: Cerrar ventas',
+    };
+    const routeEl = document.getElementById('route-modules');
+    routeEl.innerHTML = route.recommendedModules.map(m => `
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:.875rem;flex:1;font-weight:500;color:var(--text-primary)">${moduleLabels[m] || m}</span>
+        <span class="chip chip-success" style="font-size:.7rem">Incluido</span>
+      </div>
+    `).join('');
+
+    UI.showStep('step-4');
+    UI.updateDots(TOTAL_STEPS - 1, TOTAL_STEPS - 1);
+  }
+
+  function startCourse() {
+    Storage.markComplete('onboarding');
+    window.location.href = 'modulo-1.html';
+  }
+
+  // — Init —
+  document.addEventListener('DOMContentLoaded', () => {
+    UI.showStep('step-0');
+    UI.updateDots(0, TOTAL_STEPS - 1);
+  });
+</script>
+</body>
+</html>

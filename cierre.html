@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Curso completado! – Learnhub</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/modules.css" />
+</head>
+<body data-module="cierre">
+
+<div class="page-wrapper">
+
+  <header class="app-header">
+    <div class="app-logo">Learn<span>hub</span></div>
+    <span class="module-badge" style="background:var(--success-light);color:var(--success)">✓ Completado</span>
+  </header>
+
+  <div class="progress-bar-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <div class="step-indicator mt-4" id="step-dots"></div>
+
+  <div class="page-content" style="padding-top:0">
+
+    <!-- ====== STEP 0: CELEBRACIÓN ====== -->
+    <div class="step-screen" id="step-0">
+      <div class="celebration-hero animate-in">
+        <span class="celebration-emoji">🏆</span>
+        <h1 class="celebration-title">¡Lo lograste!</h1>
+        <p class="celebration-desc">
+          Completaste el curso. Construiste tu mini sistema de ventas desde cero.
+          Ahora tenés todo para hacer tu primera venta.
+        </p>
+      </div>
+
+      <!-- Stats grid -->
+      <div class="final-stat-grid animate-in delay-1">
+        <div class="final-stat-card">
+          <div class="final-stat-num" id="stat-modules">0</div>
+          <div class="final-stat-label">Módulos completados</div>
+        </div>
+        <div class="final-stat-card success-stat">
+          <div class="final-stat-num" id="stat-score">—</div>
+          <div class="final-stat-label">Score en simulador</div>
+        </div>
+        <div class="final-stat-card">
+          <div class="final-stat-num" id="stat-product">—</div>
+          <div class="final-stat-label">Producto elegido</div>
+        </div>
+        <div class="final-stat-card success-stat">
+          <div class="final-stat-num" id="stat-price">—</div>
+          <div class="final-stat-label">Precio de tu oferta</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-lg w-full animate-in delay-2 mt-2" onclick="goToStep(1)">
+        Ver resumen completo →
+      </button>
+    </div>
+
+    <!-- ====== STEP 1: RESUMEN GENERAL ====== -->
+    <div class="step-screen hidden" id="step-1">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Tu resumen</p>
+        <h2 class="section-title">Todo lo que construiste</h2>
+      </div>
+
+      <div class="card card-elevated animate-in delay-1 mb-4">
+        <p class="section-eyebrow mb-3">Tu oferta</p>
+        <div class="summary-panel" id="summary-offer"></div>
+      </div>
+
+      <div class="card card-elevated animate-in delay-2 mb-4">
+        <p class="section-eyebrow mb-3">Tu canal de ventas</p>
+        <div class="summary-panel" id="summary-channels"></div>
+      </div>
+
+      <div class="card card-elevated animate-in delay-3 mb-6">
+        <p class="section-eyebrow mb-3">Tu perfil</p>
+        <div class="summary-panel" id="summary-profile"></div>
+      </div>
+
+      <button class="btn btn-primary w-full" onclick="goToStep(2)">
+        Ver checklist total →
+      </button>
+    </div>
+
+    <!-- ====== STEP 2: CHECKLIST TOTAL ====== -->
+    <div class="step-screen hidden" id="step-2">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Checklist de lanzamiento</p>
+        <h2 class="section-title">¿Estás listo para lanzar?</h2>
+        <p class="section-desc">Marcá todo antes de salir a buscar tu primera venta.</p>
+      </div>
+
+      <div class="animate-in delay-1">
+        <div id="checklist-launch" class="mb-3"></div>
+        <p class="text-xs text-muted text-center mb-6" id="checklist-count-launch">0 / 8 completados</p>
+
+        <button class="btn btn-primary w-full" onclick="goToStep(3)">
+          Ver plan de 3 días →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 3: PLAN DE 3 DÍAS ====== -->
+    <div class="step-screen hidden" id="step-3">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Tu plan de ejecución</p>
+        <h2 class="section-title">Los próximos 3 días</h2>
+        <p class="section-desc">Seguí este plan y vas a tener tu primera venta.</p>
+      </div>
+
+      <div class="plan-grid animate-in delay-1 mb-6">
+        <div class="day-card">
+          <div class="day-number">📅 Día 1 – Configuración</div>
+          <div class="day-tasks">
+            <div class="day-task">Completar perfil de WhatsApp Business</div>
+            <div class="day-task">Activar mensaje automático de bienvenida</div>
+            <div class="day-task">Tomar 5 fotos del producto (o de referencias)</div>
+            <div class="day-task">Publicar en estado de WhatsApp</div>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-number">📅 Día 2 – Publicación masiva</div>
+          <div class="day-tasks">
+            <div class="day-task">Publicar en Facebook Marketplace</div>
+            <div class="day-task">Enviar oferta a 20 contactos seleccionados</div>
+            <div class="day-task">Publicar en 3 grupos de WhatsApp</div>
+            <div class="day-task">Subir fotos a Instagram o Facebook personal</div>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-number">📅 Día 3 – Seguimiento y cierre</div>
+          <div class="day-tasks">
+            <div class="day-task">Seguir a todos los que preguntaron sin comprar</div>
+            <div class="day-task">Actualizar foto de estado con nueva imagen</div>
+            <div class="day-task">Responder con scripts de cierre</div>
+            <div class="day-task">Meta: cerrar al menos 1 venta hoy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box info-box-success mb-6">
+        <span class="info-icon">🎯</span>
+        <span class="info-text">
+          <strong>Regla de oro:</strong> si hacés 10 publicaciones y hablás con 10 personas por 3 días,
+          es casi imposible no conseguir tu primera venta.
+        </span>
+      </div>
+
+      <button class="btn btn-primary w-full" onclick="goToStep(4)">
+        Ver pantalla final →
+      </button>
+    </div>
+
+    <!-- ====== STEP 4: PANTALLA FINAL ====== -->
+    <div class="step-screen hidden" id="step-4">
+      <div style="text-align:center;padding:32px 0 24px" class="animate-in">
+        <div style="font-size:3rem;margin-bottom:12px">🚀</div>
+        <h2 style="font-size:1.75rem;font-weight:800;margin-bottom:12px">
+          ¡Tu negocio empieza hoy!
+        </h2>
+        <p style="font-size:.9375rem;margin-bottom:28px;max-width:360px;margin-left:auto;margin-right:auto">
+          Tenés todo lo que necesitás. El único paso que queda es salir a publicar.
+          La primera venta siempre es la más difícil, y también la más importante.
+        </p>
+      </div>
+
+      <!-- Quick access links -->
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px" class="animate-in delay-1">
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <p style="font-weight:700;font-size:.9rem">Tu oferta lista para usar</p>
+            <p class="text-xs text-muted" id="offer-quick">Cargando...</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="copyOffer()">Copiar</button>
+        </div>
+        <a href="modulo-3.html" class="card" style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <p style="font-weight:700;font-size:.9rem">Volver al generador de bio</p>
+            <p class="text-xs text-muted">WhatsApp Business</p>
+          </div>
+          <span style="color:var(--primary)">→</span>
+        </a>
+        <a href="modulo-5.html" class="card" style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <p style="font-weight:700;font-size:.9rem">Repasar scripts de venta</p>
+            <p class="text-xs text-muted">Módulo 5</p>
+          </div>
+          <span style="color:var(--primary)">→</span>
+        </a>
+      </div>
+
+      <div class="card mb-6" style="text-align:center;background:linear-gradient(135deg,var(--primary-light),#F0FDFA)">
+        <p style="font-size:1.125rem;font-weight:800;margin-bottom:6px">Learnhub</p>
+        <p class="text-sm">Tu primer ingreso online con WhatsApp</p>
+        <div class="divider"></div>
+        <button class="btn btn-ghost btn-sm" id="dev-reset" style="color:var(--text-muted);font-size:.75rem">
+          Reiniciar el curso
+        </button>
+      </div>
+
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /page-wrapper -->
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/generators.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  let currentStep = 0;
+  const TOTAL_STEPS = 5;
+
+  function goToStep(n) {
+    currentStep = n;
+    UI.showStep(`step-${n}`);
+    UI.updateDots(n, TOTAL_STEPS - 1);
+    if (n === 1) renderSummary();
+    if (n === 2) renderChecklist();
+    if (n === 4) renderFinalStep();
+  }
+
+  // — Stats —
+  function renderStats() {
+    const count   = Storage.getCompletedCount();
+    const scores  = Storage.getScores();
+    const offer   = Storage.getOffer();
+    const profile = Storage.getProfile();
+
+    document.getElementById('stat-modules').textContent = `${count}/7`;
+
+    const simScore = scores['modulo-5'] ?? scores['reto-final'] ?? null;
+    document.getElementById('stat-score').textContent   = simScore !== null ? `${simScore}%` : '—';
+
+    const product = profile.selectedProduct;
+    document.getElementById('stat-product').textContent = product ? product.emoji : '—';
+    document.getElementById('stat-price').textContent   = offer.price ? `S/${offer.price}` : '—';
+  }
+
+  // — Summary —
+  function renderSummary() {
+    const offer    = Storage.getOffer();
+    const profile  = Storage.getProfile();
+
+    document.getElementById('summary-offer').innerHTML = [
+      ['Qué vendés', offer.what],
+      ['Para quién', offer.forWho],
+      ['Beneficio',  offer.benefit],
+      ['Precio',     offer.price ? `S/ ${offer.price}` : '—'],
+      ['Costo',      offer.cost ? `S/ ${offer.cost}` : '—'],
+    ].map(([l, v]) => `
+      <div class="summary-row">
+        <span class="summary-label">${l}</span>
+        <span class="summary-value">${v || '—'}</span>
+      </div>
+    `).join('');
+
+    const channels = profile.selectedChannels || [];
+    const channelNames = {
+      whatsapp: '💬 WhatsApp Status', marketplace: '🛒 Marketplace',
+      grupos: '👥 Grupos', instagram: '📸 Instagram',
+      facebook: '📘 Facebook', tiktok: '🎵 TikTok',
+    };
+    document.getElementById('summary-channels').innerHTML = channels.length
+      ? channels.map(c => `
+          <div class="summary-row">
+            <span class="summary-value">${channelNames[c] || c}</span>
+          </div>
+        `).join('')
+      : '<div class="summary-row"><span class="summary-value text-muted">No seleccionado</span></div>';
+
+    const waData = profile.waData || {};
+    document.getElementById('summary-profile').innerHTML = [
+      ['Negocio',   waData.businessName || profile.selectedProduct?.title],
+      ['Perfil',    profile.route?.label],
+      ['Módulos',   `${Storage.getCompletedCount()} de 7 completados`],
+    ].map(([l, v]) => `
+      <div class="summary-row">
+        <span class="summary-label">${l}</span>
+        <span class="summary-value">${v || '—'}</span>
+      </div>
+    `).join('');
+  }
+
+  // — Launch checklist —
+  const LAUNCH_CHECKLIST = [
+    'Elegiste qué vender',
+    'Construiste tu oferta con precio claro',
+    'Configuraste tu perfil de WhatsApp Business',
+    'Generaste tu descripción / bio',
+    'Activaste el mensaje automático de bienvenida',
+    'Elegiste dónde publicar',
+    'Generaste tus textos para publicar',
+    'Practicaste el manejo de objeciones',
+  ];
+
+  function renderChecklist() {
+    UI.renderChecklist('checklist-launch', LAUNCH_CHECKLIST, 'launch');
+
+    // Auto-check based on completed modules
+    const completed = Storage.getProgress().completed;
+    const autoCheck = [];
+    if (completed.includes('modulo-1'))   { autoCheck.push(0); }
+    if (completed.includes('modulo-2'))   { autoCheck.push(1); }
+    if (completed.includes('modulo-3'))   { autoCheck.push(2, 3, 4); }
+    if (completed.includes('modulo-4'))   { autoCheck.push(5, 6); }
+    if (completed.includes('modulo-5'))   { autoCheck.push(7); }
+
+    // Set auto-checks
+    const existing = Storage.getChecklist('launch');
+    const merged   = [...new Set([...existing, ...autoCheck])];
+    Storage.setChecklist('launch', merged);
+
+    // Re-render with merged state
+    UI.renderChecklist('checklist-launch', LAUNCH_CHECKLIST, 'launch');
+  }
+
+  // — Final step —
+  function renderFinalStep() {
+    const offer = Storage.getOffer();
+    const text  = offer.what
+      ? `${offer.what}${offer.benefit ? ' · ' + offer.benefit : ''}${offer.price ? ' · S/ ' + offer.price : ''}`
+      : 'Completá el módulo 2 para generar tu oferta';
+    document.getElementById('offer-quick').textContent = text;
+  }
+
+  function copyOffer() {
+    const offer = Storage.getOffer();
+    const text  = Generators.offerMessage(offer);
+    UI.copyText(text, '¡Oferta copiada!');
+  }
+
+  // — Init —
+  document.addEventListener('DOMContentLoaded', () => {
+    Storage.markComplete('cierre');
+    renderStats();
+    UI.showStep('step-0');
+    UI.updateDots(0, TOTAL_STEPS - 1);
+  });
+</script>
+</body>
+</html>

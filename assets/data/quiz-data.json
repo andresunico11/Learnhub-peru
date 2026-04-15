@@ -1,0 +1,72 @@
+[
+  {
+    "id": "quiz_m1_01",
+    "question": "¿Qué opción es mejor para empezar a vender sin experiencia?",
+    "options": [
+      "Vender algo complejo y caro para ganar más",
+      "Empezar con una oferta simple y clara",
+      "Esperar a tener una tienda online completa"
+    ],
+    "correctIndex": 1,
+    "feedback": {
+      "correct": "✅ Correcto. La simplicidad acelera la primera venta y te da confianza.",
+      "wrong": "❌ Complicarse al inicio frena el arranque. La clave es empezar simple."
+    }
+  },
+  {
+    "id": "quiz_m2_01",
+    "question": "¿Cuál es el elemento más importante de una oferta?",
+    "options": [
+      "Un precio muy bajo",
+      "Una descripción larga y detallada",
+      "El beneficio claro para el cliente"
+    ],
+    "correctIndex": 2,
+    "feedback": {
+      "correct": "✅ Exacto. Los clientes compran el resultado, no el producto en sí.",
+      "wrong": "❌ El beneficio es lo que mueve al cliente a comprar. El precio es secundario."
+    }
+  },
+  {
+    "id": "quiz_m3_01",
+    "question": "¿Qué debe tener sí o sí un perfil de WhatsApp Business vendedor?",
+    "options": [
+      "Foto de perfil, nombre del negocio y descripción clara",
+      "Muchos mensajes automáticos y estados",
+      "El número de teléfono personal visible"
+    ],
+    "correctIndex": 0,
+    "feedback": {
+      "correct": "✅ Correcto. El perfil es tu primera impresión. Tiene que inspirar confianza.",
+      "wrong": "❌ Lo básico es foto, nombre y descripción. Sin eso el perfil parece vacío."
+    }
+  },
+  {
+    "id": "quiz_m4_01",
+    "question": "¿Cuál de estos textos genera más interés para publicar?",
+    "options": [
+      "\"Vendo cosas baratas, escribime\"",
+      "\"🔥 Fundas para celular desde S/ 15 – envío gratis Lima Norte. ¡Escribime!\"",
+      "\"Tengo productos disponibles para la venta\""
+    ],
+    "correctIndex": 1,
+    "feedback": {
+      "correct": "✅ Perfecto. Un buen anuncio tiene el producto, el precio y un llamado a la acción.",
+      "wrong": "❌ Las publicaciones vagas generan poco interés. Siempre especificá qué vendés, precio y CTA."
+    }
+  },
+  {
+    "id": "quiz_m5_01",
+    "question": "Un cliente dice \"está caro\". ¿Cuál es la mejor respuesta?",
+    "options": [
+      "\"Bueno, te hago 50% de descuento\"",
+      "\"Entiendo. ¿Qué es lo que más valorás de este producto?\"",
+      "\"Ese es el precio, no puedo bajarlo\""
+    ],
+    "correctIndex": 1,
+    "feedback": {
+      "correct": "✅ Exacto. Antes de bajar el precio, entendé qué valora el cliente. Luego reforzás el beneficio.",
+      "wrong": "❌ Bajar el precio de entrada destruye tu margen. Reforzar el valor es la estrategia correcta."
+    }
+  }
+]

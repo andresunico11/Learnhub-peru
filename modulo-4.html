@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 4: Conseguir clientes – Learnhub</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/modules.css" />
+</head>
+<body data-module="modulo-4">
+
+<div class="page-wrapper">
+
+  <header class="app-header">
+    <a href="modulo-3.html" class="btn btn-ghost btn-sm" style="padding:6px 10px">←</a>
+    <div class="app-logo">Learn<span>hub</span></div>
+    <span class="module-badge">Módulo 4</span>
+  </header>
+
+  <div class="progress-bar-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <div class="step-indicator mt-4" id="step-dots"></div>
+
+  <div class="page-content" style="padding-top:0">
+
+    <!-- ====== STEP 0: INTRO ====== -->
+    <div class="step-screen" id="step-0">
+      <div class="module-hero animate-in">
+        <p class="module-hero-eyebrow">Módulo 4</p>
+        <h2 class="module-hero-title">Conseguir los primeros clientes</h2>
+        <p class="module-hero-desc">
+          Tenés el producto y la oferta. Ahora necesitás que la gente lo vea.
+          En este módulo elegís dónde publicar y generamos los textos.
+        </p>
+        <div class="module-hero-stats">
+          <div><div class="module-hero-stat-num">4</div><div class="module-hero-stat-label">pasos</div></div>
+          <div><div class="module-hero-stat-num">~10 min</div><div class="module-hero-stat-label">tiempo</div></div>
+          <div><div class="module-hero-stat-num">1</div><div class="module-hero-stat-label">plan de acción</div></div>
+        </div>
+      </div>
+
+      <div class="info-box mb-5 animate-in delay-1">
+        <span class="info-icon">📣</span>
+        <span class="info-text">
+          No necesitás plata para conseguir los primeros clientes. Solo constancia y los textos correctos.
+        </span>
+      </div>
+
+      <button class="btn btn-primary btn-lg w-full animate-in delay-2" onclick="goToStep(1)">
+        Empezar →
+      </button>
+    </div>
+
+    <!-- ====== STEP 1: ELEGIR CANALES ====== -->
+    <div class="step-screen hidden" id="step-1">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 1</p>
+        <h2 class="section-title">¿Dónde vas a publicar?</h2>
+        <p class="section-desc">Elegí hasta 3 canales para empezar. Menos es más al inicio.</p>
+      </div>
+
+      <div class="channel-grid animate-in delay-1 mb-4" id="channel-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div id="channel-tip" class="result-box hidden mb-4">
+        <p class="result-box-label">Consejo para tu canal</p>
+        <p class="result-box-content" id="channel-tip-text"></p>
+      </div>
+
+      <button class="btn btn-primary w-full" id="btn-channels-next" disabled onclick="goToStep(2)">
+        Siguiente: ver comparativa →
+      </button>
+    </div>
+
+    <!-- ====== STEP 2: MALA VS BUENA PUBLICACIÓN ====== -->
+    <div class="step-screen hidden" id="step-2">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 2</p>
+        <h2 class="section-title">Así NO vs Así SÍ</h2>
+        <p class="section-desc">La diferencia entre una publicación que se ignora y una que vende.</p>
+      </div>
+
+      <div class="comparison-grid animate-in delay-1 mb-6">
+        <div class="comparison-card comparison-bad">
+          <div class="comparison-label">❌ Publicación mala</div>
+          <div class="comparison-content">
+            "Vendo cosas. Si te interesa escribime"<br><br>
+            — Sin producto claro<br>
+            — Sin precio<br>
+            — Sin beneficio<br>
+            — Sin llamada a la acción
+          </div>
+        </div>
+        <div class="comparison-card comparison-good">
+          <div class="comparison-label">✅ Publicación buena</div>
+          <div class="comparison-content">
+            "🔥 [Producto] desde S/ [precio]. ✅ [Beneficio]. 📦 [Info envío]. ¡Escribime ahora!"<br><br>
+            — Producto claro<br>
+            — Precio visible<br>
+            — Beneficio concreto<br>
+            — CTA directo
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box mb-6">
+        <span class="info-icon">💡</span>
+        <span class="info-text">
+          Una publicación buena responde en 3 segundos: ¿qué es?, ¿cuánto cuesta?, ¿por qué lo quiero?
+        </span>
+      </div>
+
+      <button class="btn btn-primary w-full" onclick="goToStep(3)">
+        Generar mis textos →
+      </button>
+    </div>
+
+    <!-- ====== STEP 3: GENERADOR DE TEXTOS ====== -->
+    <div class="step-screen hidden" id="step-3">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 3</p>
+        <h2 class="section-title">Tus textos para publicar</h2>
+        <p class="section-desc">Generados con tu oferta. Copiá, ajustá y publicá.</p>
+      </div>
+
+      <div class="animate-in delay-1">
+        <!-- Tab selector for channels -->
+        <div class="tabs" id="channel-tabs">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="card mb-4">
+          <p class="section-eyebrow mb-3" id="current-channel-label">Texto generado</p>
+          <div class="post-preview" id="post-preview">Seleccioná un canal para ver el texto.</div>
+          <div class="divider"></div>
+          <button class="btn btn-secondary btn-sm w-full" onclick="copyPostText()">
+            📋 Copiar texto
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Ajustá el emoji del anuncio</label>
+          <input class="form-input" type="text" id="post-emoji" value="🔥" maxlength="4"
+                 oninput="generatePostText()" />
+        </div>
+
+        <button class="btn btn-primary w-full" onclick="goToStep(4)">
+          Siguiente: plan de 24hs →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 4: PLAN DE 24 HORAS ====== -->
+    <div class="step-screen hidden" id="step-4">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 4</p>
+        <h2 class="section-title">Tu plan de acción de hoy</h2>
+        <p class="section-desc">Hacé esto en las próximas 24 horas y vas a tener tus primeras consultas.</p>
+      </div>
+
+      <div class="plan-grid animate-in delay-1 mb-6">
+        <div class="day-card">
+          <div class="day-number">🌅 Mañana (primeras 2 horas)</div>
+          <div class="day-tasks">
+            <div class="day-task">Publicá en tu estado de WhatsApp</div>
+            <div class="day-task">Enviá el anuncio a 10 contactos que podrían estar interesados</div>
+            <div class="day-task">Publicá en 1 grupo de WhatsApp relevante</div>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-number">☀️ Tarde (horas 3-6)</div>
+          <div class="day-tasks">
+            <div class="day-task">Publicá en Facebook Marketplace</div>
+            <div class="day-task">Subí 3 fotos del producto a Instagram o Facebook</div>
+            <div class="day-task">Respondé cualquier consulta recibida</div>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-number">🌙 Noche (cierre del día)</div>
+          <div class="day-tasks">
+            <div class="day-task">Actualizá el estado de WhatsApp con una foto diferente</div>
+            <div class="day-task">Respondé mensajes pendientes</div>
+            <div class="day-task">Anotá cuántas consultas recibiste</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box info-box-success mb-6">
+        <span class="info-icon">🎯</span>
+        <span class="info-text">
+          Meta del día: <strong>10 publicaciones + 10 mensajes directos = probabilidad alta de 1 venta.</strong>
+        </span>
+      </div>
+
+      <button class="btn btn-success btn-lg w-full" onclick="completeModule()">
+        ¡Entendido! Ir al Módulo 5 →
+      </button>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /page-wrapper -->
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/generators.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  let currentStep = 0;
+  const TOTAL_STEPS = 5;
+  let selectedChannels = [];
+  let activeChannel = null;
+
+  const CHANNELS = [
+    { id: 'whatsapp',   icon: '💬', name: 'WhatsApp\nStatus',    tip: 'El más fácil para empezar. Publicá en tu estado y mandá directo a contactos.' },
+    { id: 'marketplace', icon: '🛒', name: 'Facebook\nMarketplace', tip: 'Gratis y con mucho tráfico. Ideal para productos físicos en tu zona.' },
+    { id: 'grupos',     icon: '👥', name: 'Grupos\nWhatsApp',    tip: 'Grupos de compra-venta de tu ciudad. Alta conversión porque son compradores activos.' },
+    { id: 'instagram',  icon: '📸', name: 'Instagram\nBásico',   tip: 'Publicaciones y Stories. Funciona bien con foto de producto de calidad.' },
+    { id: 'facebook',   icon: '📘', name: 'Facebook\nPerfil',    tip: 'Tu red de conocidos. Publicaciones en tu perfil y pedí que compartan.' },
+    { id: 'tiktok',     icon: '🎵', name: 'TikTok\nOrgánico',   tip: 'Videos cortos mostrando el producto. Alto alcance orgánico gratuito.' },
+  ];
+
+  function goToStep(n) {
+    currentStep = n;
+    UI.showStep(`step-${n}`);
+    UI.updateDots(n, TOTAL_STEPS - 1);
+    if (n === 3) renderChannelTabs();
+  }
+
+  // — Channels —
+  function renderChannels() {
+    const grid = document.getElementById('channel-grid');
+    grid.innerHTML = CHANNELS.map(ch => `
+      <div class="channel-card ${selectedChannels.includes(ch.id) ? 'selected' : ''}"
+           onclick="toggleChannel('${ch.id}', this)">
+        <div class="channel-icon">${ch.icon}</div>
+        <div class="channel-name">${ch.name}</div>
+      </div>
+    `).join('');
+  }
+
+  function toggleChannel(id, el) {
+    const saved = Storage.getProfile();
+    const idx = selectedChannels.indexOf(id);
+    if (idx === -1) {
+      if (selectedChannels.length >= 3) {
+        UI.toast('Elegí hasta 3 canales para empezar', 'error');
+        return;
+      }
+      selectedChannels.push(id);
+      el.classList.add('selected');
+    } else {
+      selectedChannels.splice(idx, 1);
+      el.classList.remove('selected');
+    }
+
+    // Show tip for last selected
+    if (selectedChannels.length > 0) {
+      const lastCh = CHANNELS.find(c => c.id === selectedChannels[selectedChannels.length - 1]);
+      document.getElementById('channel-tip-text').textContent = lastCh?.tip || '';
+      document.getElementById('channel-tip').classList.remove('hidden');
+      document.getElementById('btn-channels-next').disabled = false;
+    } else {
+      document.getElementById('channel-tip').classList.add('hidden');
+      document.getElementById('btn-channels-next').disabled = true;
+    }
+
+    Storage.setProfile({ selectedChannels });
+  }
+
+  // — Post text generation —
+  function renderChannelTabs() {
+    const tabs = document.getElementById('channel-tabs');
+    if (!selectedChannels.length) return;
+    tabs.innerHTML = selectedChannels.map((id, i) => {
+      const ch = CHANNELS.find(c => c.id === id);
+      return `<button class="tab-btn ${i === 0 ? 'active' : ''}"
+                      onclick="switchChannelTab('${id}', this)">
+                ${ch?.icon} ${ch?.name.split('\n')[0]}
+              </button>`;
+    }).join('');
+    // Generate text for first channel
+    switchChannelTab(selectedChannels[0], tabs.querySelector('.tab-btn'));
+  }
+
+  function switchChannelTab(channelId, btn) {
+    document.querySelectorAll('#channel-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeChannel = channelId;
+    const ch = CHANNELS.find(c => c.id === channelId);
+    document.getElementById('current-channel-label').textContent = `Texto para ${ch?.name.replace('\n', ' ')}`;
+    generatePostText();
+  }
+
+  function generatePostText() {
+    const offer = Storage.getOffer();
+    const emoji = document.getElementById('post-emoji')?.value || '🔥';
+    const text = Generators.postText({
+      what: offer.what || 'PRODUCTO',
+      benefit: offer.benefit || 'El mejor beneficio',
+      price: offer.price || '',
+      emoji,
+      channel: activeChannel,
+    });
+    document.getElementById('post-preview').textContent = text;
+  }
+
+  function copyPostText() {
+    const text = document.getElementById('post-preview').textContent;
+    UI.copyText(text, '¡Texto copiado!');
+  }
+
+  function completeModule() {
+    Storage.markComplete('modulo-4');
+    window.location.href = 'modulo-5.html';
+  }
+
+  // — Init —
+  document.addEventListener('DOMContentLoaded', () => {
+    const saved = Storage.getProfile();
+    if (saved.selectedChannels) selectedChannels = saved.selectedChannels;
+    renderChannels();
+
+    UI.showStep('step-0');
+    UI.updateDots(0, TOTAL_STEPS - 1);
+  });
+</script>
+</body>
+</html>

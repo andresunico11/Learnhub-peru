@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 3: WhatsApp Business – Learnhub</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/modules.css" />
+</head>
+<body data-module="modulo-3">
+
+<div class="page-wrapper">
+
+  <header class="app-header">
+    <a href="modulo-2.html" class="btn btn-ghost btn-sm" style="padding:6px 10px">←</a>
+    <div class="app-logo">Learn<span>hub</span></div>
+    <span class="module-badge">Módulo 3</span>
+  </header>
+
+  <div class="progress-bar-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <div class="step-indicator mt-4" id="step-dots"></div>
+
+  <div class="page-content" style="padding-top:0">
+
+    <!-- ====== STEP 0: INTRO ====== -->
+    <div class="step-screen" id="step-0">
+      <div class="module-hero animate-in">
+        <p class="module-hero-eyebrow">Módulo 3</p>
+        <h2 class="module-hero-title">Configurar WhatsApp Business</h2>
+        <p class="module-hero-desc">
+          WhatsApp Business es tu local virtual. Un perfil bien armado genera confianza antes de que el cliente te hable.
+        </p>
+        <div class="module-hero-stats">
+          <div><div class="module-hero-stat-num">3</div><div class="module-hero-stat-label">pasos</div></div>
+          <div><div class="module-hero-stat-num">~8 min</div><div class="module-hero-stat-label">tiempo</div></div>
+          <div><div class="module-hero-stat-num">2</div><div class="module-hero-stat-label">textos generados</div></div>
+        </div>
+      </div>
+
+      <div class="info-box mb-5 animate-in delay-1">
+        <span class="info-icon">📲</span>
+        <span class="info-text">
+          WhatsApp Business es gratis. Si no lo tenés instalado, bajalo ahora antes de continuar.
+        </span>
+      </div>
+
+      <button class="btn btn-primary btn-lg w-full animate-in delay-2" onclick="goToStep(1)">
+        Configurar mi perfil →
+      </button>
+    </div>
+
+    <!-- ====== STEP 1: CHECKLIST DE PERFIL ====== -->
+    <div class="step-screen hidden" id="step-1">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 1</p>
+        <h2 class="section-title">Checklist del perfil vendedor</h2>
+        <p class="section-desc">Marcá lo que ya tenés configurado en tu WhatsApp Business.</p>
+      </div>
+
+      <div class="animate-in delay-1">
+        <div id="checklist-wa" class="mb-3"></div>
+        <p class="text-xs text-muted text-center mb-6" id="checklist-count-wa-profile">0 / 6 completados</p>
+
+        <div class="info-box mb-6">
+          <span class="info-icon">💡</span>
+          <span class="info-text">¿No tenés alguno? No importa. En los siguientes pasos generamos los textos para completarlos.</span>
+        </div>
+
+        <button class="btn btn-primary w-full" onclick="goToStep(2)">
+          Siguiente →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 2: GENERADOR DE BIO ====== -->
+    <div class="step-screen hidden" id="step-2">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 2</p>
+        <h2 class="section-title">Generá tu descripción</h2>
+        <p class="section-desc">Completá los campos y generamos tu bio de WhatsApp lista para copiar.</p>
+      </div>
+
+      <div class="animate-in delay-1">
+        <div class="form-group">
+          <label class="form-label">Nombre del negocio</label>
+          <input class="form-input" type="text" id="wa-name" placeholder="Ej: FundasPro Lima" oninput="updateWaPreview()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">¿Qué vendés? (breve)</label>
+          <input class="form-input" type="text" id="wa-what" placeholder="Ej: Fundas para celular personalizadas" oninput="updateWaPreview()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Principal beneficio</label>
+          <input class="form-input" type="text" id="wa-benefit" placeholder="Ej: Envíos a toda Lima en 24hs" oninput="updateWaPreview()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Emoji representativo</label>
+          <input class="form-input" type="text" id="wa-emoji" placeholder="Ej: 📱" maxlength="4" oninput="updateWaPreview()" />
+        </div>
+
+        <!-- WhatsApp Mockup -->
+        <div class="wa-mockup mb-4" id="wa-mockup">
+          <div class="wa-header">
+            <div class="wa-avatar" id="wa-avatar-emoji">🛒</div>
+            <div class="wa-info">
+              <div class="wa-name" id="wa-mock-name">Tu negocio</div>
+              <div class="wa-status">En línea</div>
+            </div>
+          </div>
+          <div class="wa-body">
+            <div class="wa-field">
+              <div class="wa-field-label">Descripción</div>
+              <div class="wa-field-value" id="wa-mock-bio">Completá los campos para ver tu bio aquí...</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary btn-sm w-full mb-6" onclick="copyBio()">
+          📋 Copiar descripción
+        </button>
+
+        <button class="btn btn-primary w-full" onclick="saveBioAndNext()">
+          Siguiente: mensaje automático →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 3: MENSAJE AUTOMÁTICO ====== -->
+    <div class="step-screen hidden" id="step-3">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 3</p>
+        <h2 class="section-title">Mensaje automático de bienvenida</h2>
+        <p class="section-desc">Este mensaje se envía automáticamente cuando alguien te escribe por primera vez.</p>
+      </div>
+
+      <div class="animate-in delay-1">
+        <div class="card mb-4">
+          <p class="section-eyebrow mb-3">Tu mensaje generado</p>
+          <div class="wa-body" style="background:var(--bg);border-radius:var(--radius)">
+            <p id="auto-message" style="font-size:.9rem;white-space:pre-line;line-height:1.7;color:var(--text-primary)">
+              Cargando...
+            </p>
+          </div>
+          <div class="divider"></div>
+          <button class="btn btn-secondary btn-sm w-full" onclick="copyAutoMsg()">
+            📋 Copiar mensaje
+          </button>
+        </div>
+
+        <div class="info-box mb-4">
+          <span class="info-icon">📍</span>
+          <span class="info-text">
+            Para configurarlo en WhatsApp Business:<br>
+            <strong>Ajustes → Herramientas para la empresa → Mensaje de bienvenida</strong>
+          </span>
+        </div>
+
+        <div class="card mb-6">
+          <p class="section-eyebrow mb-3">Checklist final del módulo</p>
+          <div id="checklist-wa-final" class="mb-2"></div>
+          <p class="text-xs text-muted text-center" id="checklist-count-wa-final">0 / 4 completados</p>
+        </div>
+
+        <button class="btn btn-success btn-lg w-full" onclick="completeModule()">
+          ¡Listo! Ir al Módulo 4 →
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /page-wrapper -->
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/generators.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  let currentStep = 0;
+  const TOTAL_STEPS = 4;
+  let waData = {};
+
+  function goToStep(n) {
+    currentStep = n;
+    UI.showStep(`step-${n}`);
+    UI.updateDots(n, TOTAL_STEPS - 1);
+    if (n === 3) renderAutoMessage();
+  }
+
+  // — Checklist items —
+  const checklistProfile = [
+    'Foto de perfil del negocio (no una selfie personal)',
+    'Nombre del negocio claro y profesional',
+    'Descripción / bio completada',
+    'Categoría de negocio configurada',
+    'Horario de atención configurado',
+    'Número de teléfono correcto',
+  ];
+
+  const checklistFinal = [
+    'Perfil de WhatsApp Business completo',
+    'Mensaje automático de bienvenida activado',
+    'Respuestas rápidas configuradas (opcional)',
+    'Catálogo de productos cargado (opcional)',
+  ];
+
+  // — WA Preview —
+  function updateWaPreview() {
+    const name    = document.getElementById('wa-name').value.trim();
+    const what    = document.getElementById('wa-what').value.trim();
+    const benefit = document.getElementById('wa-benefit').value.trim();
+    const emoji   = document.getElementById('wa-emoji').value.trim() || '🛒';
+
+    waData = { businessName: name, what, benefit, emoji };
+
+    document.getElementById('wa-mock-name').textContent   = name || 'Tu negocio';
+    document.getElementById('wa-avatar-emoji').textContent = emoji;
+
+    const bio = Generators.whatsappBio(waData);
+    document.getElementById('wa-mock-bio').textContent = bio;
+  }
+
+  function copyBio() {
+    const bio = Generators.whatsappBio(waData);
+    UI.copyText(bio, '¡Descripción copiada!');
+  }
+
+  function saveBioAndNext() {
+    Storage.setProfile({ waData });
+    goToStep(3);
+  }
+
+  // — Auto message —
+  function renderAutoMessage() {
+    const saved = Storage.getProfile();
+    const offer = Storage.getOffer();
+    const data  = {
+      businessName: waData.businessName || saved.waData?.businessName || 'nuestro negocio',
+      what: offer.what || 'productos y servicios de calidad',
+    };
+    const msg = Generators.autoMessage(data);
+    document.getElementById('auto-message').textContent = msg;
+
+    UI.renderChecklist('checklist-wa-final', checklistFinal, 'wa-final');
+  }
+
+  function copyAutoMsg() {
+    const text = document.getElementById('auto-message').textContent;
+    UI.copyText(text, '¡Mensaje copiado!');
+  }
+
+  function completeModule() {
+    Storage.markComplete('modulo-3');
+    window.location.href = 'modulo-4.html';
+  }
+
+  // — Init —
+  document.addEventListener('DOMContentLoaded', () => {
+    // Pre-fill from offer
+    const offer = Storage.getOffer();
+    if (offer.what) document.getElementById('wa-what').value = offer.what;
+
+    // Pre-fill from saved waData
+    const profile = Storage.getProfile();
+    if (profile.waData) {
+      waData = profile.waData;
+      if (waData.businessName) document.getElementById('wa-name').value    = waData.businessName;
+      if (waData.what)         document.getElementById('wa-what').value    = waData.what;
+      if (waData.benefit)      document.getElementById('wa-benefit').value = waData.benefit;
+      if (waData.emoji)        document.getElementById('wa-emoji').value   = waData.emoji;
+      updateWaPreview();
+    }
+
+    UI.renderChecklist('checklist-wa', checklistProfile, 'wa-profile');
+
+    UI.showStep('step-0');
+    UI.updateDots(0, TOTAL_STEPS - 1);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "principiante_total": {
+    "label": "Principiante Total",
+    "emoji": "🌱",
+    "desc": "Estás empezando desde cero. Te guiamos paso a paso para que tengas tu primera venta esta semana.",
+    "focus": "simplicidad",
+    "recommendedModel": "prod_001",
+    "recommendedModules": ["modulo-1", "modulo-2", "modulo-3", "modulo-4", "modulo-5"],
+    "tip": "Empezá con accesorios para celular o ropa por catálogo. Son los modelos más fáciles para arrancar."
+  },
+  "productos": {
+    "label": "Vendedor de Productos",
+    "emoji": "📦",
+    "desc": "Ya tenés algo para vender. Ahora lo convertimos en una oferta clara y lo publicamos en los canales correctos.",
+    "focus": "oferta_clara",
+    "recommendedModel": "prod_007",
+    "recommendedModules": ["modulo-2", "modulo-3", "modulo-4", "modulo-5"],
+    "tip": "Tu prioridad es construir una oferta clara. Muchos vendedores tienen buen producto pero no saben comunicarlo."
+  },
+  "servicios": {
+    "label": "Proveedor de Servicios",
+    "emoji": "🛠️",
+    "desc": "Ofrecés un servicio. Te ayudamos a empaquetarlo, ponerle precio y conseguir tus primeros clientes.",
+    "focus": "posicionamiento",
+    "recommendedModel": "prod_008",
+    "recommendedModules": ["modulo-2", "modulo-3", "modulo-4", "modulo-5"],
+    "tip": "Los servicios simples bien comunicados son los negocios más rentables para empezar."
+  },
+  "sin_stock": {
+    "label": "Sin Stock",
+    "emoji": "🚀",
+    "desc": "Querés vender sin inversión inicial. Perfecto: existe el modelo de reventa y dropshipping local.",
+    "focus": "reventa",
+    "recommendedModel": "prod_003",
+    "recommendedModules": ["modulo-1", "modulo-2", "modulo-3", "modulo-4", "modulo-5"],
+    "tip": "La reventa por catálogo te permite empezar sin gastar nada. Solo necesitás WhatsApp y ganas de vender."
+  }
+}

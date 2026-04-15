@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 1: Elegir qué vender – Learnhub</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/modules.css" />
+</head>
+<body data-module="modulo-1">
+
+<div class="page-wrapper">
+
+  <header class="app-header">
+    <a href="onboarding.html" class="btn btn-ghost btn-sm" style="padding:6px 10px">←</a>
+    <div class="app-logo">Learn<span>hub</span></div>
+    <span class="module-badge">Módulo 1</span>
+  </header>
+
+  <div class="progress-bar-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <div class="step-indicator mt-4" id="step-dots"></div>
+
+  <div class="page-content" style="padding-top:0">
+
+    <!-- ====== STEP 0: INTRO ====== -->
+    <div class="step-screen" id="step-0">
+      <div class="module-hero animate-in">
+        <p class="module-hero-eyebrow">Módulo 1</p>
+        <h2 class="module-hero-title">Elegir qué vender</h2>
+        <p class="module-hero-desc">
+          No necesitás el producto perfecto. Necesitás uno que puedas mover esta semana.
+          Vamos a encontrarlo juntos.
+        </p>
+        <div class="module-hero-stats">
+          <div>
+            <div class="module-hero-stat-num">3</div>
+            <div class="module-hero-stat-label">pasos</div>
+          </div>
+          <div>
+            <div class="module-hero-stat-num">~8 min</div>
+            <div class="module-hero-stat-label">tiempo estimado</div>
+          </div>
+          <div>
+            <div class="module-hero-stat-num">1</div>
+            <div class="module-hero-stat-label">decisión final</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box mb-6 animate-in delay-1">
+        <span class="info-icon">💡</span>
+        <span class="info-text">
+          La primera venta no tiene que ser perfecta. Tiene que <strong>existir</strong>.
+          El error más común es esperar a tener todo listo.
+        </span>
+      </div>
+
+      <div class="animate-in delay-2">
+        <p class="section-eyebrow mb-3">En este módulo vas a:</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px">
+          <div class="feature-item">
+            <span class="feature-icon">🎯</span>
+            <span class="feature-text">Elegir un modelo de negocio según tu situación</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📋</span>
+            <span class="feature-text">Explorar ideas concretas y viables</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">✅</span>
+            <span class="feature-text">Confirmar tu elección y guardarla</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg w-full" onclick="goToStep(1)">
+          Empezar →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 1: ELEGIR MODELO ====== -->
+    <div class="step-screen hidden" id="step-1">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 1</p>
+        <h2 class="section-title">¿Con qué modelo arrancás?</h2>
+        <p class="section-desc">Cada modelo tiene ventajas. Elegí el que más se adapta a tu situación hoy.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px" class="animate-in delay-1">
+        <button class="option-card" id="model-producto" onclick="selectModel('producto', this)">
+          <div class="option-check"></div>
+          <div class="option-card-content">
+            <div class="option-card-title">📦 Producto propio</div>
+            <div class="option-card-desc">Tenés o conseguís un producto para vender. Control total del precio.</div>
+          </div>
+        </button>
+        <button class="option-card" id="model-reventa" onclick="selectModel('reventa', this)">
+          <div class="option-check"></div>
+          <div class="option-card-content">
+            <div class="option-card-title">🔄 Reventa / Catálogo</div>
+            <div class="option-card-desc">Vendés productos de otros. Sin stock, sin inversión. Ganás comisión.</div>
+          </div>
+        </button>
+        <button class="option-card" id="model-sin_stock" onclick="selectModel('sin_stock', this)">
+          <div class="option-check"></div>
+          <div class="option-card-content">
+            <div class="option-card-title">🚀 Sin stock (dropshipping)</div>
+            <div class="option-card-desc">Publicás, el proveedor envía. Ideal para empezar sin dinero.</div>
+          </div>
+        </button>
+        <button class="option-card" id="model-servicio" onclick="selectModel('servicio', this)">
+          <div class="option-check"></div>
+          <div class="option-card-content">
+            <div class="option-card-title">🛠️ Servicio simple</div>
+            <div class="option-card-desc">Tu tiempo y habilidades como producto. Máximo margen, cero stock.</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Comparison matrix (shown after selection) -->
+      <div id="model-detail" class="hidden result-box mb-6 animate-in">
+        <p class="result-box-label">¿Por qué este modelo?</p>
+        <p class="result-box-content" id="model-detail-text"></p>
+      </div>
+
+      <button class="btn btn-primary w-full" id="btn-step1-next" disabled onclick="goToStep(2)">
+        Ver ideas para este modelo →
+      </button>
+    </div>
+
+    <!-- ====== STEP 2: BIBLIOTECA DE IDEAS ====== -->
+    <div class="step-screen hidden" id="step-2">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 2</p>
+        <h2 class="section-title">Ideas para arrancar</h2>
+        <p class="section-desc">Tocá la que más te llama. Podés cambiarla después.</p>
+      </div>
+
+      <div id="ideas-grid" class="animate-in delay-1" style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
+        <!-- Se llena con JS -->
+        <div style="text-align:center;padding:24px;color:var(--text-muted)">Cargando ideas...</div>
+      </div>
+
+      <button class="btn btn-primary w-full" id="btn-step2-next" disabled onclick="goToStep(3)">
+        Confirmar mi elección →
+      </button>
+    </div>
+
+    <!-- ====== STEP 3: CONFIRMACIÓN ====== -->
+    <div class="step-screen hidden" id="step-3">
+      <div class="animate-in">
+        <div class="result-box-success result-box mb-6" id="confirm-box">
+          <p class="result-box-label">Tu elección</p>
+          <p class="result-box-content" id="confirm-text">Cargando...</p>
+        </div>
+
+        <div class="card mb-6">
+          <p class="section-eyebrow mb-3">Datos clave de tu producto</p>
+          <div class="summary-panel" id="product-summary">
+            <!-- Se llena con JS -->
+          </div>
+        </div>
+
+        <div class="info-box mb-6">
+          <span class="info-icon">✅</span>
+          <span class="info-text">
+            Esta elección se guarda. En el Módulo 2 vas a convertirla en una oferta real y vendible.
+          </span>
+        </div>
+
+        <button class="btn btn-success btn-lg w-full" onclick="completeModule()">
+          Continuar al Módulo 2 →
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /page-wrapper -->
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  let currentStep = 0;
+  const TOTAL_STEPS = 4;
+  let allProducts = [];
+  let selectedModel = null;
+  let selectedProduct = null;
+
+  const MODEL_DETAILS = {
+    producto:   'Comprás o producís el artículo y lo vendés con tu propio precio. Tenés más control del margen y la marca. Necesitás algo de inversión inicial.',
+    reventa:    'Trabajás con catálogos de proveedores y vendés como representante. Sin stock, sin inversión. Ganás una comisión por cada venta. Ideal para empezar.',
+    sin_stock:  'Publicás sin tener nada físico. El proveedor envía directamente al cliente. Requiere una buena coordinación, pero cero riesgo de stock.',
+    servicio:   'Tu habilidad o conocimiento es el producto. Sin stock, sin inversión. Solo tu tiempo. El modelo con mejor margen posible.',
+  };
+
+  function goToStep(n) {
+    currentStep = n;
+    UI.showStep(`step-${n}`);
+    UI.updateDots(n, TOTAL_STEPS - 1);
+    if (n === 2) renderIdeas();
+    if (n === 3) renderConfirm();
+  }
+
+  // — Model selection —
+  function selectModel(model, el) {
+    document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedModel = model;
+
+    document.getElementById('model-detail').classList.remove('hidden');
+    document.getElementById('model-detail-text').textContent = MODEL_DETAILS[model];
+    document.getElementById('btn-step1-next').disabled = false;
+
+    // Filter to recommended ideas
+    filterIdeasByModel(model);
+  }
+
+  // — Load products —
+  async function loadProducts() {
+    try {
+      const res = await fetch('assets/data/products.json');
+      allProducts = await res.json();
+    } catch {
+      allProducts = [];
+    }
+  }
+
+  function filterIdeasByModel(model) {
+    // Pre-filter for next step
+  }
+
+  // — Render ideas —
+  function renderIdeas() {
+    const grid = document.getElementById('ideas-grid');
+    let filtered = allProducts.filter(p => p.type === selectedModel);
+    if (!filtered.length) filtered = allProducts; // fallback: show all
+
+    // Also consider profile
+    const profile = Storage.getProfile();
+    filtered.sort((a, b) => {
+      const aMatch = a.recommended_for?.includes(profile.profile) ? -1 : 0;
+      const bMatch = b.recommended_for?.includes(profile.profile) ? -1 : 0;
+      return aMatch - bMatch;
+    });
+
+    const diffBadge = { 'fácil': 'badge-easy', 'medio': 'badge-medium', 'difícil': 'badge-hard' };
+    const invBadge  = { 'muy_baja': 'badge-low', 'baja': 'badge-low', 'nula': 'badge-low', 'media': 'badge-medium' };
+
+    grid.innerHTML = filtered.map(p => `
+      <div class="idea-card ${selectedProduct?.id === p.id ? 'selected' : ''}"
+           onclick="selectIdea('${p.id}')">
+        <div class="idea-card-header">
+          <span class="idea-card-emoji">${p.emoji}</span>
+          <span class="idea-card-title">${p.title}</span>
+          <span class="idea-card-check">✓</span>
+        </div>
+        <p style="font-size:.8rem;color:var(--text-secondary);margin-bottom:10px">${p.description}</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="badge ${diffBadge[p.difficulty] || 'badge-info'}">
+            ${p.difficulty}
+          </span>
+          <span class="badge ${invBadge[p.investment_level] || 'badge-info'}">
+            Inversión ${p.investment_level.replace('_', ' ')}
+          </span>
+          <span class="badge badge-info">
+            Margen ${p.margin}
+          </span>
+        </div>
+      </div>
+    `).join('') || '<p class="text-muted text-center">No hay ideas para este modelo todavía.</p>';
+  }
+
+  function selectIdea(id) {
+    selectedProduct = allProducts.find(p => p.id === id);
+    document.querySelectorAll('.idea-card').forEach(c => c.classList.remove('selected'));
+    const target = document.querySelector(`[onclick="selectIdea('${id}')"]`);
+    if (target) target.classList.add('selected');
+    document.getElementById('btn-step2-next').disabled = false;
+  }
+
+  // — Confirm screen —
+  function renderConfirm() {
+    if (!selectedProduct) return;
+    document.getElementById('confirm-text').textContent =
+      `${selectedProduct.emoji} ${selectedProduct.title} — Modelo: ${selectedModel}`;
+
+    const marginMap = { 'muy_alta': 'Muy alta', 'alta': 'Alta', 'media': 'Media', 'baja': 'Baja' };
+    document.getElementById('product-summary').innerHTML = `
+      <div class="summary-row">
+        <span class="summary-label">Producto</span>
+        <span class="summary-value">${selectedProduct.title}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Modelo</span>
+        <span class="summary-value">${selectedModel}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Dificultad</span>
+        <span class="summary-value">${selectedProduct.difficulty}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Inversión</span>
+        <span class="summary-value">${selectedProduct.investment_level.replace('_',' ')}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Margen potencial</span>
+        <span class="summary-value">${marginMap[selectedProduct.margin] || selectedProduct.margin}</span>
+      </div>
+    `;
+  }
+
+  function completeModule() {
+    // Save selected product to profile
+    Storage.setProfile({ selectedProduct, selectedModel });
+    Storage.markComplete('modulo-1');
+    window.location.href = 'modulo-2.html';
+  }
+
+  // — Init —
+  document.addEventListener('DOMContentLoaded', async () => {
+    await loadProducts();
+
+    // Pre-select model if profile has a type
+    const profile = Storage.getProfile();
+    if (profile.profile === 'sin_stock') selectModel('sin_stock', document.getElementById('model-sin_stock'));
+    else if (profile.profile === 'servicios') selectModel('servicio', document.getElementById('model-servicio'));
+
+    UI.showStep('step-0');
+    UI.updateDots(0, TOTAL_STEPS - 1);
+  });
+</script>
+</body>
+</html>

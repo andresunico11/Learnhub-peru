@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 2: Construir la oferta – Learnhub</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/modules.css" />
+</head>
+<body data-module="modulo-2">
+
+<div class="page-wrapper">
+
+  <header class="app-header">
+    <a href="modulo-1.html" class="btn btn-ghost btn-sm" style="padding:6px 10px">←</a>
+    <div class="app-logo">Learn<span>hub</span></div>
+    <span class="module-badge">Módulo 2</span>
+  </header>
+
+  <div class="progress-bar-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <div class="step-indicator mt-4" id="step-dots"></div>
+
+  <div class="page-content" style="padding-top:0">
+
+    <!-- ====== STEP 0: INTRO ====== -->
+    <div class="step-screen" id="step-0">
+      <div class="module-hero animate-in">
+        <p class="module-hero-eyebrow">Módulo 2</p>
+        <h2 class="module-hero-title">Construir la oferta</h2>
+        <p class="module-hero-desc">
+          Tener un producto no es suficiente. Una oferta explica qué vendés, para quién y por qué vale el precio.
+          Vamos a construir la tuya ahora.
+        </p>
+        <div class="module-hero-stats">
+          <div><div class="module-hero-stat-num">4</div><div class="module-hero-stat-label">pasos</div></div>
+          <div><div class="module-hero-stat-num">~10 min</div><div class="module-hero-stat-label">tiempo</div></div>
+          <div><div class="module-hero-stat-num">1</div><div class="module-hero-stat-label">oferta lista</div></div>
+        </div>
+      </div>
+
+      <div class="info-box mb-6 animate-in delay-1">
+        <span class="info-icon">🔑</span>
+        <span class="info-text">
+          Los clientes no compran productos. Compran <strong>resultados</strong> y <strong>soluciones</strong>.
+          Tu oferta tiene que hablar el idioma de ellos.
+        </span>
+      </div>
+
+      <button class="btn btn-primary btn-lg w-full animate-in delay-2" onclick="goToStep(1)">
+        Construir mi oferta →
+      </button>
+    </div>
+
+    <!-- ====== STEP 1: CONSTRUCTOR ====== -->
+    <div class="step-screen hidden" id="step-1">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 1</p>
+        <h2 class="section-title">Definí tu oferta</h2>
+        <p class="section-desc">Completá cada campo. La vista previa se actualiza sola.</p>
+      </div>
+
+      <div class="animate-in delay-1">
+
+        <div class="form-group">
+          <label class="form-label">¿Qué vendés?</label>
+          <span class="form-hint">Sé específico: "Fundas de silicona para iPhone 13" es mejor que "fundas de celular"</span>
+          <input class="form-input" type="text" id="f-what" placeholder="Ej: Fundas para celular personalizadas"
+                 oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">¿Para quién es?</label>
+          <span class="form-hint">Tu cliente ideal en pocas palabras</span>
+          <input class="form-input" type="text" id="f-for-who" placeholder="Ej: Jóvenes que quieren un celular único"
+                 oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">¿Qué problema resuelve?</label>
+          <span class="form-hint">¿Qué molestia, necesidad o deseo satisface?</span>
+          <input class="form-input" type="text" id="f-problem" placeholder="Ej: Su funda está rota o quieren diferenciarse"
+                 oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">¿Cuál es el principal beneficio?</label>
+          <span class="form-hint">La razón número 1 para comprar. Enfocate en el resultado.</span>
+          <input class="form-input" type="text" id="f-benefit" placeholder="Ej: Protección premium con diseño exclusivo"
+                 oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Precio de venta (S/)</label>
+          <input class="form-input" type="number" id="f-price" placeholder="Ej: 35"
+                 min="0" oninput="updatePreview()" />
+        </div>
+
+        <!-- Live preview -->
+        <div class="offer-preview-card mb-6" id="offer-preview">
+          <p class="offer-preview-label">Vista previa de tu oferta</p>
+          <p class="offer-preview-title" id="prev-title">Completá los campos →</p>
+          <p class="offer-preview-for" id="prev-for"></p>
+          <p class="offer-preview-benefit" id="prev-benefit"></p>
+          <p class="offer-preview-price" id="prev-price"></p>
+        </div>
+
+        <button class="btn btn-primary w-full" id="btn-step1-next" disabled onclick="goToStep(2)">
+          Siguiente: calcular margen →
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== STEP 2: CALCULADORA DE MARGEN ====== -->
+    <div class="step-screen hidden" id="step-2">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 2</p>
+        <h2 class="section-title">Calculadora de margen</h2>
+        <p class="section-desc">Chequeá que tu precio tenga sentido antes de salir a vender.</p>
+      </div>
+
+      <div class="card animate-in delay-1 mb-4">
+        <div class="calc-inputs mb-4">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Precio de venta (S/)</label>
+            <input class="form-input" type="number" id="calc-sale" min="0"
+                   placeholder="0" oninput="runCalc()" />
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Costo / inversión (S/)</label>
+            <input class="form-input" type="number" id="calc-cost" min="0"
+                   placeholder="0" oninput="runCalc()" />
+          </div>
+        </div>
+
+        <div class="calc-result-grid" id="calc-results">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Ganancia por venta</span>
+            <span class="calc-result-value" id="calc-profit">S/ 0.00</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Margen</span>
+            <span class="calc-result-value" id="calc-margin">0%</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Viabilidad</span>
+            <span class="calc-result-value" id="calc-viability">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-box mb-6" id="calc-advice">
+        <p class="result-box-label">Consejo</p>
+        <p class="result-box-content">Ingresá los números para ver el análisis.</p>
+      </div>
+
+      <button class="btn btn-primary w-full" onclick="saveCalcAndNext()">
+        Siguiente: generar propuesta →
+      </button>
+    </div>
+
+    <!-- ====== STEP 3: PROPUESTA GENERADA ====== -->
+    <div class="step-screen hidden" id="step-3">
+      <div class="section-header animate-in">
+        <p class="section-eyebrow">Paso 3</p>
+        <h2 class="section-title">Tu propuesta de venta</h2>
+        <p class="section-desc">Texto listo para usar en tus publicaciones y mensajes.</p>
+      </div>
+
+      <div class="card animate-in delay-1 mb-4">
+        <p class="section-eyebrow mb-3">Propuesta generada</p>
+        <p id="generated-proposal" style="font-size:.9rem;line-height:1.7;white-space:pre-line;color:var(--text-primary)">
+          Cargando...
+        </p>
+        <div class="divider"></div>
+        <button class="btn btn-secondary btn-sm w-full" onclick="copyProposal()">
+          📋 Copiar texto
+        </button>
+      </div>
+
+      <div class="card animate-in delay-2 mb-6">
+        <p class="section-eyebrow mb-2">Resumen de tu oferta</p>
+        <div class="summary-panel" id="offer-summary"></div>
+      </div>
+
+      <button class="btn btn-primary w-full" onclick="goToStep(4)">
+        Ver resumen final →
+      </button>
+    </div>
+
+    <!-- ====== STEP 4: RESUMEN FINAL ====== -->
+    <div class="step-screen hidden" id="step-4">
+      <div class="animate-in">
+        <div style="text-align:center;padding:20px 0 16px">
+          <span style="font-size:2.5rem">🎯</span>
+          <h2 style="margin:10px 0 6px">¡Oferta lista!</h2>
+          <p>Todo guardado. Ahora configuramos tu WhatsApp Business.</p>
+        </div>
+
+        <div class="card mb-4">
+          <p class="section-eyebrow mb-3">Tu oferta</p>
+          <div class="summary-panel" id="final-summary"></div>
+        </div>
+
+        <div class="info-box info-box-success mb-6">
+          <span class="info-icon">✅</span>
+          <span class="info-text">
+            Oferta guardada. En el siguiente módulo vas a configurar tu WhatsApp Business para empezar a recibir consultas.
+          </span>
+        </div>
+
+        <button class="btn btn-success btn-lg w-full" onclick="completeModule()">
+          Continuar al Módulo 3 →
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /page-wrapper -->
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/calculators.js"></script>
+<script src="assets/js/generators.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  let currentStep = 0;
+  const TOTAL_STEPS = 5;
+  let offerData = {};
+  let calcData  = {};
+
+  function goToStep(n) {
+    currentStep = n;
+    UI.showStep(`step-${n}`);
+    UI.updateDots(n, TOTAL_STEPS - 1);
+    if (n === 3) renderProposal();
+    if (n === 4) renderFinalSummary();
+  }
+
+  // — Live preview —
+  function updatePreview() {
+    const what    = document.getElementById('f-what').value.trim();
+    const forWho  = document.getElementById('f-for-who').value.trim();
+    const benefit = document.getElementById('f-benefit').value.trim();
+    const price   = document.getElementById('f-price').value.trim();
+
+    document.getElementById('prev-title').textContent   = what || 'Completá los campos →';
+    document.getElementById('prev-for').textContent     = forWho ? `Para: ${forWho}` : '';
+    document.getElementById('prev-benefit').textContent = benefit;
+    document.getElementById('prev-price').textContent   = price ? `S/ ${price}` : '';
+
+    // Enable next when at least "what" and "benefit" filled
+    document.getElementById('btn-step1-next').disabled = !(what && benefit);
+
+    // Save to offerData
+    offerData = {
+      what,
+      forWho,
+      problem:  document.getElementById('f-problem').value.trim(),
+      benefit,
+      price,
+    };
+    Storage.setOffer(offerData);
+
+    // Pre-fill calc
+    if (price) document.getElementById('calc-sale').value = price;
+  }
+
+  // — Margin calculator —
+  function runCalc() {
+    const sale = parseFloat(document.getElementById('calc-sale').value) || 0;
+    const cost = parseFloat(document.getElementById('calc-cost').value) || 0;
+    const { profit, marginPct, isPositive } = Calculators.margin(sale, cost);
+    const viability = Calculators.viabilityLabel(marginPct);
+
+    document.getElementById('calc-profit').textContent  = Calculators.formatCurrency(profit);
+    document.getElementById('calc-profit').className    = `calc-result-value ${isPositive ? 'success' : 'error'}`;
+    document.getElementById('calc-margin').textContent  = `${marginPct}%`;
+    document.getElementById('calc-margin').className    = `calc-result-value ${marginPct >= 20 ? 'success' : 'error'}`;
+    document.getElementById('calc-viability').textContent = viability.label;
+    document.getElementById('calc-viability').className   = `calc-result-value ${viability.color}`;
+
+    // Advice
+    const advice = document.getElementById('calc-advice');
+    if (!sale) {
+      advice.querySelector('.result-box-content').textContent = 'Ingresá los números para ver el análisis.';
+    } else if (marginPct >= 40) {
+      advice.querySelector('.result-box-content').textContent = '¡Excelente margen! Tu precio está bien estructurado para generar ganancias sólidas.';
+    } else if (marginPct >= 20) {
+      advice.querySelector('.result-box-content').textContent = 'Margen aceptable. Con volumen de ventas, tu negocio va a ser rentable.';
+    } else if (isPositive) {
+      advice.querySelector('.result-box-content').textContent = 'Margen bajo. Evaluá si podés reducir costos o ajustar el precio de venta un poco hacia arriba.';
+    } else {
+      advice.querySelector('.result-box-content').textContent = '⚠️ Estás vendiendo a pérdida. Revisá el precio o el costo antes de salir a vender.';
+    }
+
+    calcData = { sale, cost, profit, marginPct };
+  }
+
+  function saveCalcAndNext() {
+    const sale = parseFloat(document.getElementById('calc-sale').value) || 0;
+    const cost = parseFloat(document.getElementById('calc-cost').value) || 0;
+    Storage.setOffer({ ...offerData, salePrice: sale, cost });
+    goToStep(3);
+  }
+
+  // — Proposal —
+  function renderProposal() {
+    const savedOffer = Storage.getOffer();
+    offerData = { ...offerData, ...savedOffer };
+
+    const text = Generators.offerProposal(offerData);
+    document.getElementById('generated-proposal').textContent = text;
+
+    const offer = Storage.getOffer();
+    document.getElementById('offer-summary').innerHTML = [
+      ['Producto', offer.what],
+      ['Para quién', offer.forWho],
+      ['Problema resuelto', offer.problem],
+      ['Beneficio clave', offer.benefit],
+      ['Precio', offer.price ? `S/ ${offer.price}` : '—'],
+    ].map(([label, val]) => `
+      <div class="summary-row">
+        <span class="summary-label">${label}</span>
+        <span class="summary-value">${val || '—'}</span>
+      </div>
+    `).join('');
+  }
+
+  function copyProposal() {
+    const text = document.getElementById('generated-proposal').textContent;
+    UI.copyText(text, '¡Propuesta copiada!');
+  }
+
+  // — Final summary —
+  function renderFinalSummary() {
+    const offer = Storage.getOffer();
+    document.getElementById('final-summary').innerHTML = [
+      ['Qué vendés', offer.what],
+      ['Para quién', offer.forWho],
+      ['Beneficio', offer.benefit],
+      ['Precio', offer.price ? `S/ ${offer.price}` : '—'],
+      ['Ganancia estimada', offer.salePrice && offer.cost
+        ? Calculators.formatCurrency(Calculators.margin(offer.salePrice, offer.cost).profit)
+        : '—'],
+    ].map(([label, val]) => `
+      <div class="summary-row">
+        <span class="summary-label">${label}</span>
+        <span class="summary-value">${val || '—'}</span>
+      </div>
+    `).join('');
+  }
+
+  function completeModule() {
+    Storage.markComplete('modulo-2');
+    window.location.href = 'modulo-3.html';
+  }
+
+  // — Init —
+  document.addEventListener('DOMContentLoaded', () => {
+    // Pre-fill with saved data
+    const saved = Storage.getOffer();
+    if (saved.what)     document.getElementById('f-what').value     = saved.what;
+    if (saved.forWho)   document.getElementById('f-for-who').value  = saved.forWho;
+    if (saved.problem)  document.getElementById('f-problem').value  = saved.problem;
+    if (saved.benefit)  document.getElementById('f-benefit').value  = saved.benefit;
+    if (saved.price)    document.getElementById('f-price').value    = saved.price;
+    updatePreview();
+
+    const profile = Storage.getProfile();
+    if (profile.selectedProduct) {
+      const p = profile.selectedProduct;
+      if (!saved.what) {
+        document.getElementById('f-what').value = p.title;
+        updatePreview();
+      }
+    }
+
+    UI.showStep('step-0');
+    UI.updateDots(0, TOTAL_STEPS - 1);
+  });
+</script>
+</body>
+</html>

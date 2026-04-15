@@ -1,0 +1,380 @@
+/* ============================================
+   LEARNHUB – MODULES.CSS
+   Page and module-specific styles
+   ============================================ */
+
+/* === INDEX / WELCOME PAGE === */
+.hero-section {
+  padding: 40px 0 28px;
+  text-align: center;
+}
+.hero-logo-mark {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--primary), #8B5CF6);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin: 0 auto 20px;
+  box-shadow: 0 8px 24px rgba(108,99,255,0.3);
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.hero-title { margin-bottom: 14px; }
+.hero-title strong { color: var(--primary); }
+.hero-desc { margin-bottom: 28px; max-width: 420px; margin-left: auto; margin-right: auto; font-size: 0.9375rem; }
+
+.feature-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; text-align: left; }
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+}
+.feature-icon { font-size: 1.2rem; flex-shrink: 0; }
+.feature-text { font-size: 0.9rem; color: var(--text-primary); font-weight: 500; }
+
+.modules-overview { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.module-overview-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.module-num {
+  width: 28px; height: 28px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.module-overview-label { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); flex: 1; }
+.module-status-done { color: var(--success); font-size: 1rem; }
+.module-status-lock { color: var(--text-muted); font-size: 0.875rem; }
+
+/* === MODULE INTRO HERO === */
+.module-hero {
+  background: linear-gradient(135deg, var(--primary) 0%, #8B5CF6 100%);
+  border-radius: var(--radius-xl);
+  padding: 26px 24px;
+  color: white;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.module-hero::after {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.module-hero-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+.module-hero-title { font-size: 1.375rem; font-weight: 800; color: white; margin-bottom: 8px; }
+.module-hero-desc { font-size: 0.875rem; opacity: 0.85; line-height: 1.6; margin-bottom: 18px; }
+.module-hero-stats { display: flex; gap: 20px; }
+.module-hero-stat-num { font-size: 1.25rem; font-weight: 800; }
+.module-hero-stat-label { font-size: 0.7rem; opacity: 0.7; margin-top: 1px; }
+
+/* === ONBOARDING === */
+.onboarding-welcome {
+  text-align: center;
+  padding: 32px 0 24px;
+}
+.onboarding-welcome .welcome-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.question-screen { }
+.question-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.question-text {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+.question-hint { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 20px; }
+
+/* Profile result card */
+.profile-result {
+  background: linear-gradient(135deg, var(--primary-light), #F0FDFA);
+  border: 1.5px solid rgba(108,99,255,0.25);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.profile-emoji { font-size: 2.75rem; margin-bottom: 12px; display: block; }
+.profile-name {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.profile-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; }
+.profile-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* === MODULE 1 – ELEGIR QUÉ VENDER === */
+.product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.model-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+}
+.model-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+.model-card.selected { border-color: var(--primary); background: var(--primary-light); }
+.model-card-icon { font-size: 2rem; margin-bottom: 8px; }
+.model-card-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.model-card-desc { font-size: 0.75rem; color: var(--text-muted); }
+
+.idea-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+.idea-card:hover { border-color: var(--primary); transform: translateY(-1px); box-shadow: var(--shadow); }
+.idea-card.selected { border-color: var(--primary); background: var(--primary-light); }
+.idea-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.idea-card-emoji { font-size: 1.5rem; }
+.idea-card-title { font-weight: 700; font-size: 0.9375rem; flex: 1; }
+.idea-card-check {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.idea-card.selected .idea-card-check { opacity: 1; }
+
+/* === MODULE 2 – CONSTRUIR OFERTA === */
+.offer-builder { }
+.offer-preview-card {
+  background: linear-gradient(135deg, #1A1A2E 0%, #2D2D50 100%);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  color: white;
+}
+.offer-preview-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+  margin-bottom: 14px;
+}
+.offer-preview-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: white;
+  min-height: 1.5em;
+}
+.offer-preview-for {
+  font-size: 0.8rem;
+  opacity: 0.65;
+  margin-bottom: 10px;
+}
+.offer-preview-benefit {
+  font-size: 0.875rem;
+  opacity: 0.85;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  border-left: 2px solid var(--secondary);
+  padding-left: 10px;
+}
+.offer-preview-price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--secondary);
+}
+.offer-preview-problem { font-size: 0.8rem; opacity: 0.6; margin-bottom: 4px; }
+
+.margin-calculator { }
+.calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calc-result-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.calc-result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+}
+.calc-result-label { font-size: 0.8125rem; color: var(--text-muted); }
+.calc-result-value { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+.calc-result-value.success { color: var(--success); }
+.calc-result-value.error { color: var(--error); }
+
+/* === MODULE 3 – WHATSAPP === */
+.wa-mockup {
+  background: #f0f0f0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.wa-header {
+  background: #075E54;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wa-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+.wa-name { color: white; font-weight: 700; font-size: 0.9375rem; }
+.wa-status { color: rgba(255,255,255,0.65); font-size: 0.75rem; }
+.wa-body {
+  background: white;
+  padding: 14px;
+}
+.wa-field { margin-bottom: 10px; }
+.wa-field:last-child { margin-bottom: 0; }
+.wa-field-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #128C7E;
+  margin-bottom: 2px;
+}
+.wa-field-value { font-size: 0.875rem; color: var(--text-primary); line-height: 1.5; white-space: pre-line; }
+
+/* === MODULE 4 – CONSEGUIR CLIENTES === */
+.channel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.channel-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+}
+.channel-card:hover { border-color: var(--primary); }
+.channel-card.selected { border-color: var(--primary); background: var(--primary-light); }
+.channel-icon { font-size: 1.625rem; margin-bottom: 5px; }
+.channel-name { font-size: 0.75rem; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+
+.post-preview {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  white-space: pre-line;
+  min-height: 80px;
+}
+
+/* === MODULE 5 – CERRAR VENTAS === */
+.scenario-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.scenario-counter {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--border);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* === CIERRE / FINAL === */
+.final-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.final-stat-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  text-align: center;
+}
+.final-stat-num { font-size: 1.875rem; font-weight: 800; color: var(--primary); }
+.final-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+.final-stat-card.success-stat .final-stat-num { color: var(--success); }
+
+.plan-grid { display: flex; flex-direction: column; gap: 10px; }
+
+/* === RESPONSIVE ADJUSTMENTS === */
+@media (max-width: 400px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .channel-grid { grid-template-columns: 1fr 1fr; }
+  .final-stat-grid { grid-template-columns: 1fr; }
+  .calc-inputs { grid-template-columns: 1fr; }
+  .module-hero { padding: 20px 18px; }
+  .module-hero-title { font-size: 1.2rem; }
+}
